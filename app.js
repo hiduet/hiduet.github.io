@@ -2,7 +2,7 @@
 const at=(d=new Date())=>({day:d.toLocaleDateString('en-CA'),min:d.getHours()*60+d.getMinutes()});
 const NOW=at(),PM=14*60+30,long=(d,o={weekday:'long',day:'numeric',month:'long',year:'numeric'})=>new Date(d+'T12:00').toLocaleDateString('en-GB',o),short=d=>long(d,{weekday:'short',day:'numeric',month:'short'});
 const OPEN=DAYS.filter(x=>x.d<=NOW.day),STUDY='https://nextstepduet.github.io/';
-const bar=(...k)=>mk('header',{className:'bar'},k,mk('nav',{},SHOW?mk('a',{href:'./index.html',textContent:'Today'}):'',mk('a',{href:'month.html',textContent:'Month'}),mk('a',{href:pass(STUDY),textContent:'Library'}),moon(),pill()));
+const bar=(...k)=>mk('header',{className:'bar two'},k,mk('nav',{},SHOW?mk('a',{href:'./index.html',textContent:'Today'}):'',mk('a',{href:'month.html',textContent:'Month'}),mk('a',{href:pass(STUDY),textContent:'More topics'}),moon(),pill()));
 function lesson(l,id,tag){const pts=l.p.length?mk('details',{},mk('summary',{textContent:'The idea in short'}),mk('ul',{},l.p.map(x=>mk('li',{textContent:x})))):'';
  return mk('article',{className:'les'},mk('p',{className:'sub',textContent:l.subject}),mk(tag,{textContent:l.title}),mk('p',{textContent:l.see}),quiz(l,id),pts,l.more?mk('p',{style:'margin:8px 0 0'},mk('a',{href:pass(STUDY+l.more),textContent:'Notes and more questions on this'})):'')}
 const NAME={idea:'Something to know',music:'Listen',quote:'A line to think about',book:'Read',film:'Watch',series:'A series'};
